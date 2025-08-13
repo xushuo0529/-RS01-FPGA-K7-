@@ -1,0 +1,28 @@
+ff ff ff ff
+00 00 00 bb
+11 22 00 44
+ff ff ff ff
+aa 99 55 66
+20 00 00 00
+
+
+30 00 80 01 //Write CMD register
+00 00 00 07 //Reset CRC register
+20 00 00 00 //NOP
+20 00 00 00 //NOP
+
+30 01 80 01 //Write IDCODE register
+03 65 10 93 //IDCODE[31:0]=03651093 (hex)
+30 00 c0 01 //Write MASK register
+00 00 01 09 //Bit mask for write to CTL0/CTL1 register
+30 00 a0 01 //Write CTL0 registe
+00 00 00 09 
+30 00 80 01 //:Write CMD register
+00 00 00 06 //位流中 GLUTMASK 位不使能，不会刷新 SRL16、Distributed RAM 和 DCM DRP 的动态值
+20 00 00 00
+30 00 20 01 //Write FAR registe
+00 00 00 00 //FAR (Frame address) = 00000000 (hex)
+30 00 80 01 //Write CMD register
+00 00 00 01 //Writes Configuration Data
+30 00 40 00 //Write FDRI register
+50 22 bf 1a
